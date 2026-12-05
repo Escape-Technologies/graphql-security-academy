@@ -4,3 +4,4 @@
 build/
 node_modules/
 /packages/app/src/lessons/*
+/packages/app/static/shell-fallback/

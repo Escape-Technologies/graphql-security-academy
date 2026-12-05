@@ -291,7 +291,10 @@
   .tab {
     display: flex;
     flex-shrink: 0;
-    min-width: 10em;
+
+    /* Never wider than the pane, so the close button stays visible */
+    min-width: min(10em, 100%);
+    max-width: 100%;
     padding-block: 3px;
     margin-right: -1px;
     border-bottom: none;
@@ -312,9 +315,14 @@
 
   .name {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .close {
+    flex-shrink: 0;
     padding: 0 0.5em;
     line-height: 1;
 

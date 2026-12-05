@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ['main']
+  # Daily rebuild: a release of escape.tech's top bar and footer (its /_shell/
+  # set, inserted by the build) reaches the academy within a day.
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:

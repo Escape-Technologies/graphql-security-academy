@@ -61,7 +61,7 @@
     grid-template:
       'menu menu' auto
       'directory main' 1fr / 15em 1fr;
-    height: 100vh;
+    height: calc(100dvh - var(--escape-shell-header-height, 0px));
     overflow: hidden;
 
     > * {

@@ -165,7 +165,7 @@
     grid-template:
       'side main action'
       'side main action'
-      / auto 1fr auto;
+      / auto minmax(0, 1fr) auto;
     gap: 0.75rem;
     row-gap: 0.25rem;
     align-items: start;
@@ -180,7 +180,20 @@
       grid-template:
         'side main action' auto
         'side main action' 1fr
-        / auto 1fr auto;
+        / auto minmax(0, 1fr) auto;
+    }
+
+    /* Below about 600 px the text column shrinks and the action stacks under it */
+    /* stylelint-disable-next-line media-feature-range-notation */
+    @media (max-width: 37.5rem) {
+      grid-template:
+        'side main' auto
+        'side action' auto
+        / auto minmax(0, 1fr);
+
+      .action {
+        align-items: flex-start;
+      }
     }
 
     &:not(.todo):hover,
@@ -236,9 +249,15 @@
     }
   }
 
+  .main {
+    grid-area: main;
+    min-width: 0;
+  }
+
   .side {
     display: flex;
     flex-direction: column;
+    grid-area: side;
     gap: 0.5em;
   }
 
@@ -364,6 +383,7 @@
 
   .category {
     display: flex;
+    flex-wrap: wrap;
     grid-area: category;
     align-items: center;
     justify-content: space-between;

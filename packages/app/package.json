@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "yarn check && vite build",
+    "build": "yarn check && vite build && node scripts/insert-shell.mjs",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "dev": "vite dev",
     "preview": "vite preview"

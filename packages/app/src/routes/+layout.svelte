@@ -17,7 +17,6 @@
     property="og:description"
     content={$page.data.description}
   />
-  <meta property="og:url" content="https://escape.tech/academy/" />
   <meta name="author" content="Escape AppSec Company" />
 </svelte:head>
 

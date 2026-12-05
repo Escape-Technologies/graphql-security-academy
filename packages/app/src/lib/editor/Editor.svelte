@@ -26,6 +26,7 @@
   ];
   let selected = children[0];
   let saving = false;
+  let menuHeight = 0;
 
   onMount(() =>
     container.on('server-ready', (port, url) => {
@@ -132,8 +133,8 @@
   }}
 />
 
-<main>
-  <div class="menu">
+<main style:--menu-height="{menuHeight}px">
+  <div class="menu" bind:offsetHeight={menuHeight}>
     <a href="{base}/" style:text-decoration="none">
       <img src={logo} alt="Home" />
     </a>
@@ -157,18 +158,48 @@
 
 <style lang="scss">
   main {
+    box-sizing: content-box;
     display: grid;
+
+    /*
+     * The sticky toolbar cannot leave its containing block, this element. An
+     * empty last row as tall as the toolbar, laid over what follows, lets it
+     * stay below the shell header until the editor's last row has scrolled
+     * under it.
+     */
     grid-template:
       'menu menu' auto
-      'directory main' 1fr / 15em 1fr;
-    height: 100vh;
-    overflow: hidden;
+      'directory main' 1fr
+      '. .' var(--menu-height) / 15em 1fr;
+    height: calc(
+      100dvh - var(--escape-shell-header-height, 0px) + var(--menu-height)
+    );
+    margin-bottom: calc(-1 * var(--menu-height));
+
+    /* clip, not hidden: a scroll container would keep the toolbar from sticking */
+    overflow: clip;
     user-select: none;
 
     > * {
       display: block;
       width: 100%;
       height: 100%;
+    }
+
+    /* Below about 600 px the file tree goes above the pane, which gets the full width */
+    /* stylelint-disable-next-line media-feature-range-notation */
+    @media (max-width: 37.5rem) {
+      grid-template:
+        'menu' auto
+        'directory' auto
+        'main' minmax(0, 1fr)
+        '.' var(--menu-height) / minmax(0, 1fr);
+
+      .directory {
+        height: auto;
+        max-height: 8em;
+        overflow: auto;
+      }
     }
   }
 
@@ -188,10 +219,15 @@
   }
 
   .menu {
+    /* The toolbar stays below the shell header while the editor is in view */
+    position: sticky;
+    top: var(--escape-shell-header-height, 0);
+    z-index: 2;
     display: flex;
     grid-area: menu;
     gap: 0.25em;
     padding: 0.25em;
+    background: var(--bg);
 
     button {
       padding: 0.25em 0.5em;

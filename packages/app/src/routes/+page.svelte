@@ -2,12 +2,7 @@
   import { getCompleted } from '$lib/progress.js';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
-  import Discord from '~icons/simple-icons/discord';
-  import Github from '~icons/simple-icons/github';
-  import Linkedin from '~icons/simple-icons/linkedin';
-  import Twitter from '~icons/simple-icons/twitter';
   import Filters from './Filters.svelte';
-  import Header from './Header.svelte';
   import LessonList from './LessonList.svelte';
   import Newsletter from './Newsletter.svelte';
   import Progress from './Progress.svelte';
@@ -39,8 +34,6 @@
     }
   });
 </script>
-
-<Header />
 
 <main>
   <section>
@@ -86,24 +79,6 @@
   </section>
 </main>
 
-<footer>
-  <p>© {new Date().getFullYear()} — Escape</p>
-  <p class="icons">
-    <a href="https://twitter.com/escapetechHQ">
-      <Twitter aria-label="Open on Twitter" />
-    </a>
-    <a href="https://www.linkedin.com/company/escapetech/">
-      <Linkedin aria-label="Open on LinkedIn" />
-    </a>
-    <a href="https://github.com/Escape-Technologies/graphql-security-academy">
-      <Github aria-label="Open on GitHub" />
-    </a>
-    <a href="https://discord.escape.tech">
-      <Discord aria-label="Open on Discord" />
-    </a>
-  </p>
-</footer>
-
 <style lang="scss">
   article {
     padding: 0.75rem 1rem;
@@ -111,8 +86,7 @@
     border-radius: 5px;
   }
 
-  main,
-  footer {
+  main {
     max-width: 50rem;
     padding-inline: 1rem;
     margin-inline: auto;
@@ -120,23 +94,5 @@
 
   section {
     margin-block: 2rem;
-  }
-
-  footer {
-    text-align: center;
-
-    a {
-      color: inherit;
-
-      &:hover {
-        color: var(--accent);
-      }
-    }
-  }
-
-  .icons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
   }
 </style>
