@@ -1,9 +1,9 @@
-<div class="academy-heading">
+<main class="academy-heading">
   <h1>Escape Academy</h1>
   <p>
     <a href="/academy/" rel="external">Open the lessons</a>
   </p>
-</div>
+</main>
 
 <style lang="scss">
   .academy-heading {
