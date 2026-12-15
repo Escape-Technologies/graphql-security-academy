@@ -1,3 +1,8 @@
+<script context="module" lang="ts">
+  /** The Academy landing page, outside this app's base path */
+  export const academyHref = '/academy';
+</script>
+
 <script lang="ts">
   import { page } from '$app/stores';
   import '$assets/markdown-content.scss';
@@ -32,6 +37,10 @@
       <div use:confetti />
     </div>
   {/if}
+
+  <p>
+    <a href={academyHref} data-sveltekit-reload>Back to Academy</a>
+  </p>
 
   <h1>{readme.metadata.title}</h1>
 
