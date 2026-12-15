@@ -2,7 +2,7 @@
   import { browser } from '$app/environment';
   import { beforeNavigate } from '$app/navigation';
   import { onMount } from 'svelte';
-  import Readme from './Readme.svelte';
+  import Readme, { academyHref } from './Readme.svelte';
 
   export let data;
 
@@ -28,7 +28,17 @@
 
   // Show a confirmation dialog before leaving the page
   let dirty = false;
+  let unsaved = false;
   beforeNavigate((navigation) => {
+    // Back to Academy loads a new document: ask first, only for unsaved edits
+    if (
+      navigation.type === 'link' &&
+      navigation.to?.url.href === new URL(academyHref, location.href).href
+    ) {
+      if (unsaved && !confirm('Are you sure you want to leave?'))
+        navigation.cancel();
+      return;
+    }
     if (!dirty) return;
     if (navigation.willUnload || !confirm('Are you sure you want to leave?'))
       navigation.cancel();
@@ -50,7 +60,13 @@
     </div>
   </main>
 {:then [Editor, container]}
-  <svelte:component this={Editor} {Readme} {container} bind:dirty />
+  <svelte:component
+    this={Editor}
+    {Readme}
+    {container}
+    bind:dirty
+    bind:unsaved
+  />
 {:catch error}
   <pre>{error}</pre>
 {/await}
