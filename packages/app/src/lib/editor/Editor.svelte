@@ -12,8 +12,13 @@
   export let container: WebContainer;
   export let Readme: ComponentType;
   export let dirty = false;
+  /** A file has edits that are not saved */
+  export let unsaved = false;
 
   $: dirty = children.some(({ type }) => type !== 'markdown');
+  // `selected` too: saving the selected file only updates `selected`
+  $: unsaved =
+    (selected, children.some((child) => child.type === 'file' && child.dirty));
 
   const shellService = new ShellService(container);
 
