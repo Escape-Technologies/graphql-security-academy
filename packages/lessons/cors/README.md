@@ -1,5 +1,6 @@
 ---
 title: 'Configure HTTP Headers for User Protection'
+searchTitle: 'How to Configure CORS in GraphQL APIs | Escape Academy'
 description: 'Understand the role of the Access-Control-Allow-Origin header in safeguarding users from cross-site request forgery (CSRF) attacks.'
 category: 'HTTP'
 difficulty: 'Medium'

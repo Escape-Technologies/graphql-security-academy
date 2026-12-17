@@ -3,6 +3,6 @@
 export const csr = false;
 
 export const load = () => ({
-  title: 'academy',
+  title: 'Free API Security Training Online | Escape Academy',
   description: 'Explore Escape Academy resources on application security.',
 });

@@ -21,7 +21,7 @@ export const load = async ({ params }) => {
   return {
     readme,
     files,
-    title: readme.metadata.title,
+    title: readme.metadata.searchTitle ?? readme.metadata.title,
     description: readme.metadata.description,
   };
 };

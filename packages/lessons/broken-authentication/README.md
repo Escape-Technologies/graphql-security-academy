@@ -1,5 +1,6 @@
 ---
 title: 'Prevent Mutation Brute-Force Attacks'
+searchTitle: 'GraphQL Brute-Force Attack Prevention | Escape Academy'
 description: 'Understand how to mitigate brute-force attacks targeting GraphQL authentication mutations for enhanced security.'
 category: 'Access Control'
 difficulty: 'Easy'

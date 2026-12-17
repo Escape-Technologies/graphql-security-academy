@@ -1,5 +1,6 @@
 ---
 title: 'Implement Resolver-Level Authorization'
+searchTitle: 'GraphQL Resolver Authorization Tutorial | Escape Academy'
 description: 'Master techniques for setting up authorization specifically tailored for GraphQL mutations, enhancing both data integrity and security.'
 category: 'Access Control'
 difficulty: 'Hard'

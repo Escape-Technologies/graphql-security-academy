@@ -1,5 +1,6 @@
 ---
 title: 'Disable Debug Mode for Production'
+searchTitle: 'Disable GraphQL Debug Mode in Production | Escape Academy'
 description: 'Explore the importance of turning off debug mode in a production environment to safeguard against unwanted information disclosure.'
 category: 'Information Disclosure'
 difficulty: 'Easy'

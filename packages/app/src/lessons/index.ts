@@ -9,6 +9,11 @@ export interface Lesson {
    */
   metadata: {
     title: string;
+    /**
+     * Title for search engines (`<title>` and `og:title`). The page heading
+     * and the catalogue keep `title`, which is also used when this is unset.
+     */
+    searchTitle?: string;
     description: string;
     category: string;
     difficulty: 'Easy' | 'Medium' | 'Hard';
@@ -21,8 +26,8 @@ export interface Lesson {
 
 export const lessons = new Map(
   Object.entries(import.meta.glob<Lesson>('./*/README.md')).map(
-    ([path, load]) => [path.slice('./'.length, -'/README.md'.length), load]
-  )
+    ([path, load]) => [path.slice('./'.length, -'/README.md'.length), load],
+  ),
 );
 
 const map = new Map(Object.entries(authorMap));

@@ -1,5 +1,6 @@
 ---
 title: 'Implement Field-Level Authorization'
+searchTitle: 'GraphQL Field-Level Authorization Guide | Escape Academy'
 description: 'Master the essentials of setting up field-level authorization in GraphQL resolvers for fine-grained access control.'
 category: 'Access Control'
 difficulty: 'Medium'

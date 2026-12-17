@@ -1,5 +1,6 @@
 ---
 title: 'Validate JSON Inputs'
+searchTitle: 'Prevent JSON Injection in GraphQL APIs | Escape Academy'
 description: 'Explore techniques for validating JSON input objects to mitigate the risk of injection vulnerabilities.'
 category: 'Injection'
 difficulty: 'Medium'
