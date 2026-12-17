@@ -1,5 +1,6 @@
 ---
 title: 'Combat SQL Injections'
+searchTitle: 'Prevent SQL Injection in GraphQL APIs | Escape Academy'
 description: 'Delve into the mechanisms of SQL injections—how to exploit them and the strategies for preventing this enduring vulnerability.'
 category: 'Injection'
 difficulty: 'Easy'

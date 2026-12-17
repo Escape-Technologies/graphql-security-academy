@@ -31,7 +31,7 @@ This project consists of two main components:
 
 ### What is a "Lesson"?
 
-A lesson in API Security Academy is structured as a regular `npm` package, containing at least a `package.json` file and a `README.md` file. The README is Svelte-enhanced markdown that drives the lesson content.
+A lesson in API Security Academy is structured as a regular `npm` package, containing at least a `package.json` file and a `README.md` file. The README is Svelte-enhanced markdown that drives the lesson content. Its front matter sets the lesson `title` (the page heading) and, optionally, a `searchTitle` used for the page's `<title>` and `og:title`; without it, they use `title`.
 
 ### Quick Start Guide
 

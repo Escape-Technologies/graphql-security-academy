@@ -1,5 +1,6 @@
 ---
 title: 'Limit Query Complexity'
+searchTitle: 'How to Limit GraphQL Query Complexity | Escape Academy'
 description: 'Discover techniques to restrict expensive queries using GraphQL Armor, enhancing performance and security.'
 category: 'Complexity'
 difficulty: 'Easy'

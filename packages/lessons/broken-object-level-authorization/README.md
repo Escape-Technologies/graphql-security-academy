@@ -1,5 +1,6 @@
 ---
 title: 'Implement Object-Level Authorization'
+searchTitle: 'Fix Broken Object Level Authorization | Escape Academy'
 description: 'Master the essentials of object-level authorization for secure data access and improved application security.'
 category: 'Access Control'
 difficulty: 'Easy'
