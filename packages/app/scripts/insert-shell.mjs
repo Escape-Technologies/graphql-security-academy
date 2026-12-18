@@ -315,7 +315,8 @@ function publicPath(relative) {
 }
 
 /**
- * `html` (a full document) with the shell and the head meta inserted: the
+ * `html` (a full document) with the shell and the head meta inserted, once
+ * its own head names the page (checkHead): the
  * isolation rule, head.html, the canonical link (when the page has a public
  * path) and build-sha at the end of <head>; header.html and the header-height
  * script right after <body>; footer.html right before </body>.
@@ -342,6 +343,9 @@ function shellDocument(html, shell, pagePath, buildSha) {
     throw new Error('the document has no <head> and <body>');
   }
   const afterBody = bodyStart.index + bodyStart[0].length;
+  if (pagePath !== null) {
+    checkHead(html.slice(0, headEnd), CANONICAL_ORIGIN + pagePath);
+  }
   const canonical =
     pagePath === null
       ? ''
@@ -356,6 +360,37 @@ function shellDocument(html, shell, pagePath, buildSha) {
     `${shell.footer}\n` +
     html.slice(bodyEnd)
   );
+}
+
+/**
+ * Throws when the head a page was prerendered with does not name the page: a
+ * title or a description that is missing or the text of an unset value (a
+ * route without a `load`), or an og:url that is not the canonical URL inserted
+ * here.
+ *
+ * @param {string} head
+ * @param {string} canonical
+ */
+function checkHead(head, canonical) {
+  const tags = startTags(head);
+  /** @param {string} attr @param {string} value */
+  const content = (attr, value) =>
+    tags
+      .find((t) => t.name === 'meta' && t.attrs.get(attr) === value)
+      ?.attrs.get('content');
+  const title = /<title>([^<]*)<\/title>/.exec(head)?.[1].trim();
+  for (const [name, value] of [
+    ['title', title],
+    ['description', content('name', 'description')],
+  ]) {
+    if (!value || value === 'undefined' || value === 'null') {
+      throw new Error(`the page has no ${name} (${value ?? 'none'})`);
+    }
+  }
+  const ogUrl = content('property', 'og:url');
+  if (ogUrl !== canonical) {
+    throw new Error(`og:url is ${ogUrl ?? 'missing'}, not ${canonical}`);
+  }
 }
 
 /**

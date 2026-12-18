@@ -1,0 +1,78 @@
+{
+  "/academy": {
+    "lastmod": "2026-12-18",
+    "sha256": "a0e6d8253135359544e2f9474203bd815fb412d75fde976c63a6502a436039ac"
+  },
+  "/academy/": {
+    "lastmod": "2026-12-18",
+    "sha256": "27fe1e01e679a6214ca2d73431a676a5b3b17500b153664ab5f7eb215f3e7f78"
+  },
+  "/academy/hello-world": {
+    "lastmod": "2026-12-18",
+    "sha256": "29d28bd8cb398a38528c6b691377d9ec57c63d7b90e6213c859ce0c04d6748bc"
+  },
+  "/academy/abort-expensive-queries": {
+    "lastmod": "2026-12-17",
+    "sha256": "86ff6e316efb1171772487fcc0366ae58216170e7494b89bdcaef246f113e6bd"
+  },
+  "/academy/broken-authentication": {
+    "lastmod": "2026-12-17",
+    "sha256": "50bbe3ad51dd11e3a22a1cadd8d9ffdcfee2999a33a009b751077a859c78179c"
+  },
+  "/academy/broken-function-level-authorization": {
+    "lastmod": "2026-12-17",
+    "sha256": "c1d0e63f5093738b3cc16cbe9df24b1706ed602dac016190aae1f420cd438af7"
+  },
+  "/academy/broken-object-level-authorization": {
+    "lastmod": "2026-12-17",
+    "sha256": "5238ff3f8152b7c90e7978afdf237527d3b430eaf4410d1ceab7d286487aa4d7"
+  },
+  "/academy/broken-object-property-level-authorization": {
+    "lastmod": "2026-12-17",
+    "sha256": "9279f421461e8c8ef0b9456f4057da05dfbbbb064821035c5b61165d4de8c20d"
+  },
+  "/academy/cors": {
+    "lastmod": "2026-12-17",
+    "sha256": "21e7eb0f3a1bfba82817c4b62358ac674209941fa2149fdaca2114b275cf1d0b"
+  },
+  "/academy/disable-debug-mode": {
+    "lastmod": "2026-12-17",
+    "sha256": "4cfb8e4a7474ccbfbec2b80e9f78291d021ab7d6013b8a976c648e2c6189f524"
+  },
+  "/academy/improper-inventory-management": {
+    "lastmod": "2026-12-17",
+    "sha256": "0e1e9fb6f0560505cc61217be3f8697f3de56c07df4e00efa0a3b9a5587b8bac"
+  },
+  "/academy/json-injection": {
+    "lastmod": "2026-12-17",
+    "sha256": "c8aa231bce2483d8ce2168ea3ebcfe7b891c890c1e7747dc9a806b7a93ea380d"
+  },
+  "/academy/lack-of-protection-from-automated-threats": {
+    "lastmod": "2026-12-17",
+    "sha256": "16f82e973399b7dd0e937de9d50aa9943765057493ba59436617d86357cbfe21"
+  },
+  "/academy/limit-batching": {
+    "lastmod": "2026-12-17",
+    "sha256": "5f4ef9e3a92dc77b8a9193d7c49d2cc017959f5d3b1d7ee2ce14daab305690de"
+  },
+  "/academy/list-pagination": {
+    "lastmod": "2026-12-17",
+    "sha256": "dcb12d4d09f56341f963f7495b4777c167376a54f40ed8491f0a54863d377793"
+  },
+  "/academy/server-side-request-forgery": {
+    "lastmod": "2026-12-17",
+    "sha256": "f2019000401ab39fc17d1d0c25be2cb3ed0cf5543baa3f112587f52e968b058f"
+  },
+  "/academy/sql-injection": {
+    "lastmod": "2026-12-17",
+    "sha256": "d061a0a82a6c6bd92b882efc91434b077a8ffc5b11b442c59d0b942ccca607dd"
+  },
+  "/academy/unrestricted-resource-consumption": {
+    "lastmod": "2026-12-17",
+    "sha256": "66b2690159167ee47dcc38082902b93e4a33661a14ecf689f7e2f9bd90937678"
+  },
+  "/academy/unsafe-consumption-of-apis": {
+    "lastmod": "2026-12-17",
+    "sha256": "ef0e87cf0bb90c65d6e7ad20e869dc20b077c924ee1bab1e6ba39f0d5330a376"
+  }
+}

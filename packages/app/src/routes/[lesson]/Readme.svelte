@@ -18,7 +18,13 @@
   import Github from '~icons/simple-icons/github';
   import type { PageData } from './$types.js';
 
-  $: ({ readme } = $page.data as PageData);
+  $: ({ readme, updated } = $page.data as PageData);
+
+  /** The same text on the server and in every browser: one locale, UTC. */
+  const longDate = new Intl.DateTimeFormat('en', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  });
 
   let completed = false;
   onMount(() => {
@@ -46,6 +52,10 @@
 
   <aside>
     <p>{readme.metadata.description}</p>
+    <p>
+      Last updated
+      <time datetime={updated}>{longDate.format(new Date(updated))}</time>
+    </p>
     {#if readme.metadata.authors?.length}
       <ul class="authors">
         <li>Lesson written by:</li>
