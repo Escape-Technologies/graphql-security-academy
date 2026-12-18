@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import rehypeExternalLinks from 'rehype-external-links';
+import { staleRoutes } from './scripts/routes-lastmod.mjs';
 
 const inventory = JSON.parse(
   readFileSync(new URL('./routes-inventory.json', import.meta.url), 'utf8'),
@@ -66,6 +67,14 @@ const config = {
           JSON.stringify([...inventory].sort()) !== JSON.stringify(expected)
         ) {
           throw new Error('routes-inventory.json does not match lesson routes');
+        }
+        // A date of routes-lastmod.json is in the sitemap and on its lesson:
+        // it must describe the sources this build reads.
+        const stale = staleRoutes();
+        if (stale.length) {
+          throw new Error(
+            `routes-lastmod.json is out of date (run node scripts/routes-lastmod.mjs and commit it):\n${stale.join('\n')}`,
+          );
         }
         await staticAdapter.adapt(builder);
         for (const route of inventory) {

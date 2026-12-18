@@ -1,7 +1,10 @@
+import { base } from '$app/paths';
 import { lessons } from '$lessons';
+import { lessonNode } from '$lib/seo.js';
 import { error } from '@sveltejs/kit';
 import type { FileSystemTree } from '@webcontainer/api';
 import inventory from '../../../routes-inventory.json';
+import lastmod from '../../../routes-lastmod.json';
 
 export const entries = () =>
   inventory
@@ -18,10 +21,18 @@ export const load = async ({ params }) => {
     ),
     load(),
   ]);
+  const path = `${base}/${params.lesson}`;
+  const { title, searchTitle, description } = readme.metadata;
+  // The build fails while a lesson has no entry (scripts/routes-lastmod.mjs)
+  const updated = (lastmod as Record<string, { lastmod: string }>)[path]
+    .lastmod;
   return {
     readme,
     files,
-    title: readme.metadata.searchTitle ?? readme.metadata.title,
-    description: readme.metadata.description,
+    title: searchTitle ?? title,
+    description,
+    path,
+    updated,
+    jsonLd: lessonNode({ path, name: title, description }, updated),
   };
 };
