@@ -78,6 +78,55 @@ const PARTS = ['head.html', 'header.html', 'footer.html'];
 /** Files whose URLs move with the set (shell-export.mjs TEXT). */
 const TEXT_FILE = /\.(?:html|css|js|mjs|json)$/i;
 
+const SLOT = '<div data-escape-shell-slot="breadcrumb"></div>';
+
+/** @param {string} html @param {string | null} pagePath @param {string} header */
+function breadcrumb(html, pagePath, header) {
+  if (!pagePath || pagePath === BASE_PATH || !header.includes(SLOT))
+    return { header, schema: '' };
+  const catalogue = BASE_PATH + '/';
+  const trail = [
+    { name: 'Home', path: '/' },
+    { name: 'Academy', path: catalogue },
+  ];
+  if (pagePath !== catalogue) {
+    const title = /<h1\b[^>]*>([^<]+)<\/h1>/.exec(html);
+    if (!title) throw new Error('Missing lesson title for ' + pagePath);
+    // Svelte escapes text nodes in the prerendered lesson heading.
+    const name = title[1]
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&amp;', '&')
+      .trim();
+    trail.push({ name, path: pagePath });
+  }
+  const items = trail
+    .map(({ name, path }, i) =>
+      i === trail.length - 1
+        ? `<li><span aria-current="page">${escapeHtml(name)}</span></li>`
+        : `<li><a href="${escapeHtml(path)}">${escapeHtml(name)}</a></li>`,
+    )
+    .join('');
+  const nav = `<nav class="site-breadcrumb" aria-label="Breadcrumb"><ol>${items}</ol></nav>`;
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': trail.map(({ name, path }, i) => ({
+      '@type': 'ListItem',
+      'position': i + 1,
+      name,
+      'item': CANONICAL_ORIGIN + path,
+    })),
+  };
+  return {
+    header: header.replace(
+      SLOT,
+      () => `<div data-escape-shell-slot="breadcrumb">${nav}</div>`,
+    ),
+    schema: `<script type="application/ld+json">${JSON.stringify(list).replaceAll('<', '\\u003c')}</script>\n`,
+  };
+}
+
 /**
  * Inserted before the set's head.html: the benchmarks' isolation rule. `\#`
  * names a class no element has, so the rule has one-class specificity: it
@@ -88,7 +137,8 @@ const TEXT_FILE = /\.(?:html|css|js|mjs|json)$/i;
  */
 const ISOLATION =
   '<style>:where([data-escape-shell],[data-escape-shell] *):not(.\\#){all:revert-layer}' +
-  ':where([data-escape-shell]):not(.\\#){color:var(--color-text-primary);font-family:var(--font-family-text);' +
+  ':where([data-escape-shell-slot],[data-escape-shell-slot] *):not(.\\#){all:revert-layer}' +
+  ':where([data-escape-shell],[data-escape-shell-slot]):not(.\\#){color:var(--color-text-primary);font-family:var(--font-family-text);' +
   'font-size:var(--font-size-m);font-weight:var(--font-weight-medium);line-height:var(--line-height-text);' +
   '-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizelegibility;' +
   'color-scheme:normal;position:relative}</style>';
@@ -350,12 +400,13 @@ function shellDocument(html, shell, pagePath, buildSha) {
     pagePath === null
       ? ''
       : `<link rel="canonical" href="${escapeHtml(CANONICAL_ORIGIN + pagePath)}">\n`;
+  const { header, schema } = breadcrumb(html, pagePath, shell.header);
   const meta = `${canonical}<meta name="build-sha" content="${escapeHtml(buildSha)}">\n`;
   return (
     html.slice(0, headEnd) +
-    `${ISOLATION}\n${shell.head}\n${meta}` +
+    `${ISOLATION}\n${shell.head}\n${schema}${meta}` +
     html.slice(headEnd, afterBody) +
-    `\n${shell.header}\n${HEADER_HEIGHT}\n` +
+    `\n${header}\n${HEADER_HEIGHT}\n` +
     html.slice(afterBody, bodyEnd) +
     `${shell.footer}\n` +
     html.slice(bodyEnd)
