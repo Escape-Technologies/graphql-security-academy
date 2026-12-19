@@ -1,5 +1,5 @@
 {
   "*.{js,ts,svelte}": "eslint --fix",
-  "*.{css,scss,svelte}": "stylelint --fix",
+  "*.{css,scss,svelte}": "stylelint --fix --allow-empty-input",
   "*": "prettier --write --ignore-unknown"
 }
