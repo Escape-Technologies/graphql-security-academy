@@ -1,26 +1,62 @@
-<meta name="escape-shell-version" content="5b308f1a09ff462666f23f2c45bd70573ea80755">
+<meta name="escape-shell-version" content="56f9d19f77fe51f0420fc205ed304292014ee4ca">
 <link rel="stylesheet" href="/academy/shell-fallback/_astro/tokens.CcmXIE_d.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/index.CzpOZL4u.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/blog/assets/italic-font.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/button-variants.C-8iymOM.css" crossorigin="anonymous">
-<style>.site-header.astro-kbzixps5{z-index:var(--layer-999);position:sticky;inset-block-start:0}
-.blog-search-dialog{border:var(--border-width-none);border-radius:var(--radius-search-dialog);box-shadow:var(--shadow-search-dialog);color:var(--color-text-body);font-family:var(--font-family-article);max-width:48rem;max-height:min(80vh,48rem);width:calc(100% - var(--space-32));padding:0;overflow:auto}.blog-search-dialog::backdrop{background:var(--color-overlay-dark)}.blog-search-dialog__panel{padding:var(--space-24)}.blog-search-dialog__heading{margin-bottom:var(--space-16);justify-content:space-between;align-items:center;display:flex}.blog-search-dialog .blog-search-dialog__title .ds-text[data-size]{font-family:var(--font-family-article);color:var(--color-text-heading);font-size:var(--text-24);font-weight:var(--font-weight-semibold);line-height:var(--line-height-article-heading)}.blog-search-dialog__message{margin:0 0 var(--space-12)}.blog-search-dialog .blog-search-dialog__message .ds-text[data-size]{color:var(--color-text-body);font:inherit}.blog-search-dialog__retry:not([hidden]){display:block}.blog-search-dialog__content .pagefind-ui,.blog-search-dialog__content .pagefind-ui__form,.blog-search-dialog__content .pagefind-ui__search-input{width:100%}.blog-search-dialog__content .pagefind-ui__search-input{box-sizing:border-box;font-family:inherit;font-size:var(--text-16);min-width:0;max-width:100%;padding:calc(var(--space-12) + var(--space-2)) var(--space-16)}.blog-search-dialog__content .pagefind-ui__result-link{color:var(--color-text-heading)}.blog-search-dialog__content .pagefind-ui__result-excerpt{color:var(--color-text-body)}.blog-search-dialog__content .pagefind-ui__result{border-color:var(--color-card-border)}.blog-search-dialog :focus-visible:not(.ds-button){outline:var(--border-width-ring) solid var(--color-focus);outline-offset:var(--space-2)}@media (width<=480px){.blog-search-dialog{max-height:88vh;width:calc(100% - var(--space-16))}.blog-search-dialog__panel{padding:var(--space-16)}}.site-search.astro-y4ixzron{color:inherit;cursor:pointer;background:0 0;border:0;flex:none;justify-content:center;align-items:center;margin:0;padding:0;display:inline-flex}.site-search.astro-y4ixzron svg.astro-y4ixzron{inline-size:var(--space-20);block-size:var(--space-20);display:block}.site-search.astro-y4ixzron:focus-visible{outline:var(--border-width-thick) solid var(--color-focus);outline-offset:var(--border-width-thick)}
-.ds-text.astro-iwmlgue5{font-family:var(--font-family-ui);font-weight:var(--font-weight-medium);line-height:var(--line-height-text);color:var(--color-text-primary);margin:0}.ds-text.astro-iwmlgue5[data-variant=secondary]{color:var(--color-text-secondary)}.ds-text.astro-iwmlgue5[data-size=small]{font-size:var(--font-size-s)}.ds-text.astro-iwmlgue5[data-size=medium]{font-size:var(--font-size-m)}.ds-text.astro-iwmlgue5[data-size=large]{font-size:var(--font-size-l)}
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/index.DJULvNEa.css" crossorigin="anonymous">
+<style>
+  /* The nav is a size container. font-size stays on the list: a container that sets its own font-size is refused
+     when the shell stylesheet is bundled (docs-site/tools/shell_fetch.py). .site-breadcrumb is the shell slot's
+     trail (docs/shell-contract.md); .breadcrumb is the trail this site renders. */
+  .breadcrumb,
+  .site-breadcrumb {
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+    background: var(--color-surface-nav);
+    color: var(--color-neutral-white);
+    font-family: var(--font-family-text);
+    font-weight: var(--font-weight-regular);
+    line-height: calc(var(--font-size-m) * var(--line-height-text));
+    padding-inline: var(--gutter-page);
+  }
+  .breadcrumb[data-surface="light"],
+  .site-breadcrumb[data-surface="light"] { background: var(--color-surface-primary); color: var(--color-brand-blue-dark); }
+  .breadcrumb::before,
+  .site-breadcrumb::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--border-width-thin); background: currentColor; opacity: .12; }
+  .breadcrumb ol, .breadcrumb li,
+  .site-breadcrumb ol, .site-breadcrumb li { display: flex; align-items: center; gap: var(--space-xxs); min-width: 0; }
+  .breadcrumb ol,
+  .site-breadcrumb ol { list-style: none; margin: 0; padding: 0; white-space: nowrap; font-size: var(--font-size-s); }
+  .breadcrumb li:not(:last-child),
+  .site-breadcrumb li:not(:last-child) { flex: none; max-width: 30%; }
+  .breadcrumb li + li::before,
+  .site-breadcrumb li + li::before { content: '/' / ''; opacity: .45; }
+  .breadcrumb a, .breadcrumb [aria-current],
+  .site-breadcrumb a, .site-breadcrumb [aria-current] { overflow: hidden; text-overflow: ellipsis; padding-block: var(--space-xs); }
+  .breadcrumb a,
+  .site-breadcrumb a { margin-inline: calc(-1 * var(--space-xxs)); padding-inline: var(--space-xxs); color: inherit; opacity: .7; text-decoration: none; }
+  .breadcrumb a:hover, .breadcrumb a:focus-visible,
+  .site-breadcrumb a:hover, .site-breadcrumb a:focus-visible { opacity: 1; }
+  .breadcrumb a:focus-visible,
+  .site-breadcrumb a:focus-visible { outline: var(--border-width-thick) solid var(--color-focus); outline-offset: calc(-1 * var(--border-width-thick)); }
+  @container (width < 30rem) {
+    .breadcrumb li:nth-child(n+3):not(:last-child) a,
+    .site-breadcrumb li:nth-child(n+3):not(:last-child) a { max-width: calc(var(--space-s) + 2 * var(--space-xxs)); }
+  }
+  /* No trail: the slot is not a row, and the bar stays fixed over the page as when #main follows the header. */
+  [data-escape-shell-slot="breadcrumb"]:not(:has(.site-breadcrumb)) { display: none; }
+  .site-header:has(+ [data-escape-shell-slot="breadcrumb"] + #main):not(:has(+ [data-escape-shell-slot="breadcrumb"] .site-breadcrumb)) { position: fixed; inset-inline: 0; }
 </style>
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/Button.D6NfqO1C.css" crossorigin="anonymous">
-<style>.ds-logo.astro-dmmcuqmh{color:inherit;text-decoration:none;display:inline-flex}.ds-logo.astro-dmmcuqmh svg.astro-dmmcuqmh{inline-size:var(--space-160);block-size:auto;display:block}@media (width<=991px){.ds-logo.astro-dmmcuqmh svg.astro-dmmcuqmh{inline-size:var(--space-144)}}.ds-logo.astro-dmmcuqmh:focus-visible{outline:revert;outline-offset:var(--border-width-thin)}.ds-logo-row-item.astro-dmmcuqmh{inline-size:var(--size-240);min-inline-size:var(--size-240);max-inline-size:var(--size-240);opacity:.8;justify-content:center;align-items:center;display:flex}.ds-logo-row-item-image.astro-dmmcuqmh{object-fit:contain;block-size:auto;inline-size:100%;max-inline-size:var(--space-128);min-block-size:var(--space-32);max-block-size:var(--space-32)}@media (width<=767px){.ds-logo-row-item-image.astro-dmmcuqmh{max-inline-size:calc(var(--space-128) - var(--space-8))}}
+<style>.site-header.astro-kbzixps5{z-index:var(--layer-999);position:sticky;inset-block-start:0}
 .ds-image.astro-uyzwd5np{display:block}.ds-image-element.astro-uyzwd5np{block-size:auto;max-inline-size:100%;display:block}
 </style>
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/bar.BmKif9u4.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/motion.Q3PTJCyx.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/panel.BIjiT-Tk.css" crossorigin="anonymous">
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/sheet.BD8wRepF.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/images.D1jexjJu.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/bar.BJOynR4Q.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/motion.DBpOpnfV.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/panel.RSvXFlhU.css" crossorigin="anonymous">
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/sheet.CSRcoEVo.css" crossorigin="anonymous">
 <script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/index-VeVP49Uj.js" crossorigin="anonymous"></script>
 <script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/index-D-RDnaRY.js" crossorigin="anonymous"></script>
 <script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/sheet-DGxQmVDO.js" crossorigin="anonymous"></script>
 <script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/bar-CeicTxP7.js" crossorigin="anonymous"></script>
 <script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/index-D4kkwTmf.js" crossorigin="anonymous"></script>
-<script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/theme-3iHhpZCQ.js" crossorigin="anonymous"></script>
-<style>.ds-logo.astro-dmmcuqmh{color:inherit;text-decoration:none;display:inline-flex}.ds-logo.astro-dmmcuqmh svg.astro-dmmcuqmh{inline-size:var(--space-160);block-size:auto;display:block}@media (width<=991px){.ds-logo.astro-dmmcuqmh svg.astro-dmmcuqmh{inline-size:var(--space-144)}}.ds-logo.astro-dmmcuqmh:focus-visible{outline:revert;outline-offset:var(--border-width-thin)}.ds-logo-row-item.astro-dmmcuqmh{inline-size:var(--size-240);min-inline-size:var(--size-240);max-inline-size:var(--size-240);opacity:.8;justify-content:center;align-items:center;display:flex}.ds-logo-row-item-image.astro-dmmcuqmh{object-fit:contain;block-size:auto;inline-size:100%;max-inline-size:var(--space-128);min-block-size:var(--space-32);max-block-size:var(--space-32)}@media (width<=767px){.ds-logo-row-item-image.astro-dmmcuqmh{max-inline-size:calc(var(--space-128) - var(--space-8))}}
-</style>
-<link rel="stylesheet" href="/academy/shell-fallback/_astro/Footer.EZheF422.css" crossorigin="anonymous">
+<script type="module" data-block-js="navbarBar" src="/academy/shell-fallback/_astro/theme-r-I5ZMGk.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/academy/shell-fallback/_astro/footer.B9D0HyA9.css" crossorigin="anonymous">
